@@ -135,11 +135,17 @@ function ProductGroup({
                   <p className="mt-1 text-sm text-ink/60">{pick(lang, p.description)}</p>
                 )}
                 <div className="mt-4 flex items-center justify-between">
-                  <span className="font-medium text-forest-dark">
-                    {p.price.toLocaleString()} TZS
-                    <span className="text-xs text-ink/50"> / {p.unit}</span>
-                  </span>
-                  {p.stock > 0 ? (
+                  {p.price > 0 ? (
+                    <span className="font-medium text-forest-dark">
+                      {p.price.toLocaleString()} TZS
+                      <span className="text-xs text-ink/50"> / {p.unit}</span>
+                    </span>
+                  ) : (
+                    <a href="/wasiliana" className="text-sm font-medium text-forest underline">
+                      {lang === "sw" ? "Wasiliana nasi" : "Contact us"}
+                    </a>
+                  )}
+                  {p.price <= 0 ? null : p.stock > 0 ? (
                     <button
                       onClick={() => onAdd(p)}
                       className="rounded-full bg-forest px-4 py-1.5 text-xs font-medium text-cream transition hover:bg-forest-dark"
